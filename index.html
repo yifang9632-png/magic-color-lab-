@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔法酸鹼變色水：紫高麗菜汁指示劑實驗室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #FDF4FF 0%, #EFF6FF 48%, #FEFCE8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 燒瓶輕柔漂浮 */
+    @keyframes floatBottle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatBottle 3.2s ease-in-out infinite;
+    }
+
+    /* 氣泡上升動畫 */
+    @keyframes bubbleFloatUp {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-165px) scale(1.25); opacity: 0; }
+    }
+    .bubble {
+      position: absolute;
+      bottom: 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+      animation: bubbleFloatUp 1.5s ease-out forwards;
+    }
+
+    /* 滴管滴落動畫 */
+    @keyframes dropFall {
+      0% { transform: translate(-50%, -28px) scale(0.8); opacity: 1; }
+      75% { transform: translate(-50%, 62px) scale(1.05); opacity: 1; }
+      100% { transform: translate(-50%, 76px) scale(0.2); opacity: 0; }
+    }
+    .animate-drop {
+      animation: dropFall 0.55s cubic-bezier(0.45, 0, 0.85, 0.5) forwards;
+    }
+
+    /* 水波搖晃動畫 */
+    @keyframes liquidSlosh {
+      0% { transform: rotate(0deg) scaleY(1); }
+      20% { transform: rotate(-3.5deg) scaleY(1.03); }
+      40% { transform: rotate(3.2deg) scaleY(0.98); }
+      60% { transform: rotate(-2deg) scaleY(1.02); }
+      80% { transform: rotate(1.5deg) scaleY(0.99); }
+      100% { transform: rotate(0deg) scaleY(1); }
+    }
+    .slosh-active {
+      transform-origin: center bottom;
+      animation: liquidSlosh 0.75s ease-out;
+    }
+
+    /* 波浪表面流動 */
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .wave-surface {
+      width: 200%;
+      animation: waveShift 3.5s linear infinite;
+    }
+
+    /* 徽章彈出動畫 */
+    @keyframes badgeCelebrate {
+      0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .badge-pop {
+      animation: badgeCelebrate 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-purple-200">
+
+  <!-- ========================================================= -->
+  <!-- 1. 頂部標題與導覽區塊 -->
+  <!-- ========================================================= -->
+  <header class="pt-5 pb-3 px-4 max-w-6xl mx-auto">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-4 border-purple-300 p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- 主標題區 -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500 flex items-center justify-center shadow-lg animate-float shrink-0 border-2 border-white">
+            <svg viewBox="0 0 64 64" class="w-12 h-12">
+              <path d="M23 8h18v5h-3v11l14 25c2 3.5-.5 8-4.5 8h-31c-4 0-6.5-4.5-4.5-8l14-25V13h-3V8z" fill="#ffffff" stroke="#3b0764" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M16 44l7-12h18l7 12c1.2 2.2-.3 5-3 5H19c-2.7 0-4.2-2.8-3-5z" fill="#a855f7"/>
+              <circle cx="28" cy="41" r="2.5" fill="#fef08a"/>
+              <circle cx="36" cy="38" r="2" fill="#ffffff"/>
+              <circle cx="32" cy="45" r="1.8" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-800 text-xs sm:text-sm font-black px-3 py-1 rounded-full mb-1.5">
+              <span>🥬</span> 國小自然科學互動探索網站
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-purple-950 tracking-tight">
+              魔法酸鹼變色水實驗室
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1 font-medium">
+              利用紫高麗菜中的天然<strong>「花青素」</strong>，變身酸鹼小偵探，測測看生活物品會變成什麼顏色！
+            </p>
+          </div>
+        </div>
+
+        <!-- 快速跳轉導覽與徽章狀態 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+          <a href="#lab-section" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow transition">
+            🧪 動手做實驗
+          </a>
+          <a href="#theory-section" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl transition">
+            📖 原理小教室
+          </a>
+          <a href="#quiz-section" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl transition">
+            🏆 闖關拿徽章
+          </a>
+          <div id="top-badge-pill" class="bg-slate-100 border-2 border-dashed border-slate-300 px-3.5 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-black text-slate-500">
+            <span id="top-badge-icon" class="text-base">🔒</span>
+            <span id="top-badge-label">魔法師徽章未解鎖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 pb-14 max-w-6xl mx-auto space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- 2. 核心互動實驗室（雙欄響應式配置） -->
+    <!-- ========================================================= -->
+    <section id="lab-section" class="bg-white rounded-3xl shadow-xl border-4 border-purple-200 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-purple-100 pb-4 mb-6">
+        <div>
+          <span class="bg-fuchsia-100 text-fuchsia-800 text-xs font-black px-3 py-1 rounded-full">STEP 1 · 互動模擬實驗台</span>
+          <h2 class="text-xl sm:text-3xl font-black text-slate-800 mt-1">🔬 滴管變色實驗室</h2>
+        </div>
+        <button onclick="resetBeaker()" class="bg-slate-800 hover:bg-slate-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-md flex items-center gap-2 transition cursor-pointer">
+          <span>🔄</span> 清空重來（恢復紫高麗菜汁）
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+        <!-- 左側/上方：大型透明實驗燒杯 + pH 試紙 + pH 1~14 彩虹儀表板 -->
+        <div class="lg:col-span-6 bg-gradient-to-b from-purple-50/90 via-indigo-50/50 to-slate-50 rounded-3xl p-5 sm:p-6 border-2 border-purple-200 flex flex-col justify-between">
+          
+          <!-- 頂部即時 pH 數值儀表板 -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-purple-100">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-bold text-slate-400 block">目前燒杯溶液狀態</span>
+                <span id="current-solution-name" class="text-base sm:text-xl font-black text-purple-800">
+                  紫高麗菜原汁（中性）
+                </span>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-slate-400 block">即時酸鹼值</span>
+                <span id="ph-value-badge" class="inline-block text-white font-black text-lg sm:text-xl px-4 py-1 rounded-2xl shadow transition-colors duration-500" style="background-color: #7E22CE;">
+                  pH 7.0
+                </span>
+              </div>
+            </div>
+
+            <!-- pH 1~14 彩虹刻度指示條與指針 -->
+            <div class="pt-4 pb-1">
+              <div class="relative w-full h-4 rounded-full shadow-inner" style="background: linear-gradient(90deg, #E11D48 0%, #F97316 20%, #EAB308 38%, #7E22CE 50%, #0D9488 68%, #22C55E 84%, #15803D 100%);">
+                <!-- 移動指針 -->
+                <div id="ph-pointer" class="absolute -top-5 -translate-x-1/2 flex flex-col items-center transition-all duration-700 ease-out" style="left: 50%;">
+                  <span class="bg-slate-800 text-white text-[10px] font-black px-1.5 py-0.5 rounded shadow">▼</span>
+                </div>
+              </div>
+              <div class="flex justify-between text-[11px] font-black text-slate-500 mt-1.5">
+                <span class="text-rose-600">pH 1 強酸</span>
+                <span class="text-purple-700">pH 7 中性</span>
+                <span class="text-emerald-700">pH 14 強鹼</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中央視覺區：滴管動畫 + 大型透明燒杯 + pH 試紙比色卡 -->
+          <div class="relative flex items-end justify-center gap-4 sm:gap-8 my-6 pt-10 pb-2">
+            
+            <!-- 實驗燒杯主體 -->
+            <div class="relative flex flex-col items-center">
+              <!-- 滴管 SVG（點擊液體時出現滴落水滴） -->
+              <div class="w-10 h-14 -mb-2 z-20 flex flex-col items-center">
+                <svg viewBox="0 0 40 56" class="w-9 h-12 drop-shadow">
+                  <path d="M14 4 C14 1, 26 1, 26 4 L27 16 L13 16 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
+                  <rect x="16" y="16" width="8" height="24" rx="2" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+                  <path d="M17 40 L23 40 L20 50 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+                <!-- 動態掉落液滴 -->
+                <div id="falling-drop" class="hidden w-4 h-5 rounded-full shadow-md" style="background-color: #F43F5E;"></div>
+              </div>
+
+              <!-- 玻璃燒杯外框 -->
+              <div class="relative w-44 h-56 sm:w-52 sm:h-64 border-x-4 border-b-4 border-slate-400 rounded-b-[2.2rem] bg-white/50 shadow-inner overflow-hidden flex items-end">
+                <!-- 玻璃高光反光條 -->
+                <div class="absolute top-3 left-3 w-2.5 h-44 bg-white/60 rounded-full z-20 pointer-events-none"></div>
+
+                <!-- 變色液體本體 -->
+                <div id="beaker-liquid" class="w-full transition-all duration-700 ease-in-out relative flex items-start overflow-hidden" style="height: 68%; background-color: #7E22CE;">
+                  <!-- 流動水波 SVG -->
+                  <svg viewBox="0 0 240 20" preserveAspectRatio="none" class="wave-surface h-4 -mt-2 opacity-60">
+                    <path d="M0 10 Q 30 0, 60 10 T 120 10 T 180 10 T 240 10 L 240 20 L 0 20 Z" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+
+                <!-- 氣泡生成容器 -->
+                <div id="bubbles-layer" class="absolute inset-0 pointer-events-none z-10"></div>
+
+                <!-- 燒杯容量刻度標示 -->
+                <div class="absolute right-3 bottom-12 flex items-center gap-1 z-20 pointer-events-none">
+                  <span class="text-[10px] font-black text-slate-600/80">100ml</span>
+                  <div class="w-4 h-0.5 bg-slate-500/70"></div>
+                </div>
+                <div class="absolute right-3 bottom-24 flex items-center gap-1 z-20 pointer-events-none">
+                  <span class="text-[10px] font-black text-slate-600/80">200ml</span>
+                  <div class="w-6 h-0.5 bg-slate-500/70"></div>
+                </div>
+                <div class="absolute right-3 bottom-36 flex items-center gap-1 z-20 pointer-events-none">
+                  <span class="text-[10px] font-black text-slate-600/80">300ml</span>
+                  <div class="w-4 h-0.5 bg-slate-500/70"></div>
+                </div>
+                <div class="absolute right-3 bottom-48 flex items-center gap-1 z-20 pointer-events-none">
+                  <span class="text-[10px] font-black text-slate-600/80">400ml</span>
+                  <div class="w-6 h-0.5 bg-slate-500/70"></div>
+                </div>
+              </div>
+              <span class="text-xs font-black text-slate-500 mt-2">紫高麗菜汁燒杯</span>
+            </div>
+
+            <!-- 燒杯旁的 pH 試紙與變色對照條 -->
+            <div class="flex flex-col items-center bg-white/90 p-3 rounded-2xl border-2 border-slate-200 shadow-sm">
+              <span class="text-[11px] font-black text-slate-500 mb-2">pH 試紙反應</span>
+              <div class="w-8 h-40 bg-amber-100 rounded-lg border-2 border-amber-300 p-1 flex flex-col justify-between items-center shadow-inner">
+                <span class="text-[9px] font-bold text-amber-700 writing-vertical">試紙</span>
+                <!-- 試紙浸濕變色末端 -->
+                <div id="ph-paper-tip" class="w-full h-20 rounded transition-colors duration-700 shadow-sm" style="background-color: #7E22CE;"></div>
+              </div>
+              <span id="ph-category-tag" class="mt-2 text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                中性
+              </span>
+            </div>
+
+          </div>
+
+          <!-- 實驗室小提示 -->
+          <div class="text-center text-xs text-slate-500 font-bold bg-white/80 py-2 px-3 rounded-xl border border-purple-100">
+            💡 提示：點擊右邊任一液體卡片，即可用滴管滴入燒杯觀察變色！
+          </div>
+        </div>
+
+        <!-- 右側/下方：6 種生活常見液體按鈕卡片 + 即時結果解說卡 -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-5">
+          <div>
+            <h3 class="font-black text-slate-800 text-base sm:text-lg mb-3 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-purple-600 text-white text-sm inline-flex items-center justify-center">1</span>
+              請選擇一種生活液體「倒入滴管」：
+            </h3>
+
+            <!-- 6 種液體卡片網格 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- 1. 檸檬汁 -->
+              <button onclick="addLiquid('lemon')" id="btn-lemon" class="liquid-card group p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">🍋</span>
+                  <span class="text-[11px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">pH 2</span>
+                </div>
+                <div class="font-black text-rose-950 text-base">檸檬汁</div>
+                <div class="text-xs font-bold text-rose-700 mt-0.5">酸性 · 倒入滴管 💧</div>
+              </button>
+
+              <!-- 2. 白醋 -->
+              <button onclick="addLiquid('vinegar')" id="btn-vinegar" class="liquid-card group p-3.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-300 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">🍶</span>
+                  <span class="text-[11px] font-black bg-orange-600 text-white px-2 py-0.5 rounded-full">pH 3</span>
+                </div>
+                <div class="font-black text-orange-950 text-base">白醋</div>
+                <div class="text-xs font-bold text-orange-700 mt-0.5">酸性 · 倒入滴管 💧</div>
+              </button>
+
+              <!-- 3. 純水 -->
+              <button onclick="addLiquid('water')" id="btn-water" class="liquid-card group p-3.5 rounded-2xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">💧</span>
+                  <span class="text-[11px] font-black bg-purple-600 text-white px-2 py-0.5 rounded-full">pH 7</span>
+                </div>
+                <div class="font-black text-purple-950 text-base">純水</div>
+                <div class="text-xs font-bold text-purple-700 mt-0.5">中性 · 倒入滴管 💧</div>
+              </button>
+
+              <!-- 4. 小蘇打水 -->
+              <button onclick="addLiquid('bakingSoda')" id="btn-bakingSoda" class="liquid-card group p-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 border-2 border-teal-300 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">🧁</span>
+                  <span class="text-[11px] font-black bg-teal-600 text-white px-2 py-0.5 rounded-full">pH 9</span>
+                </div>
+                <div class="font-black text-teal-950 text-base">小蘇打水</div>
+                <div class="text-xs font-bold text-teal-700 mt-0.5">弱鹼性 · 倒入滴管 💧</div>
+              </button>
+
+              <!-- 5. 肥皂水 -->
+              <button onclick="addLiquid('soap')" id="btn-soap" class="liquid-card group p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">🧼</span>
+                  <span class="text-[11px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">pH 10</span>
+                </div>
+                <div class="font-black text-emerald-950 text-base">肥皂水</div>
+                <div class="text-xs font-bold text-emerald-700 mt-0.5">鹼性 · 倒入滴管 💧</div>
+              </button>
+
+              <!-- 6. 清潔劑 -->
+              <button onclick="addLiquid('cleaner')" id="btn-cleaner" class="liquid-card group p-3.5 rounded-2xl bg-lime-50 hover:bg-lime-100 border-2 border-lime-400 text-left transition active:scale-95 cursor-pointer shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-3xl group-hover:scale-110 transition-transform">🧴</span>
+                  <span class="text-[11px] font-black bg-lime-700 text-white px-2 py-0.5 rounded-full">pH 12</span>
+                </div>
+                <div class="font-black text-lime-950 text-base">清潔劑</div>
+                <div class="text-xs font-bold text-lime-700 mt-0.5">強鹼性 · 倒入滴管 💧</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 即時結果解說卡 -->
+          <div id="result-explanation-card" class="bg-gradient-to-br from-amber-50 to-yellow-50 border-3 border-amber-300 rounded-3xl p-5 shadow-md flex-1 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-2xl" id="exp-emoji">🔮</span>
+              <h4 class="font-black text-amber-950 text-lg" id="exp-title">實驗觀察紀錄本：準備開始！</h4>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium" id="exp-desc">
+              目前燒杯裡裝的是新鮮熬煮的<strong>紫高麗菜汁（pH 7.0 中性）</strong>，呈現漂亮的紫羅蘭色。快點選上方的 6 種生活液體，看看紫高麗菜汁會如何施展變色魔法吧！
+            </p>
+            <div class="mt-3 pt-3 border-t border-amber-200/80 text-xs sm:text-sm font-bold text-amber-900 flex items-start gap-1.5" id="exp-tip">
+              <span>✨</span>
+              <span>生活小知識：紫高麗菜又叫做「紫色包心菜」，是天然又安全的酸鹼指示劑喔！</span>
+            </div>
+          </div>
+
+          <!-- 探索進度小計數器 -->
+          <div class="bg-slate-100 rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600">
+            <span>🔍 已測試過的生活液體：</span>
+            <span id="tested-counter" class="text-purple-700 font-black">0 / 6 種</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. 原理小教室區塊 -->
+    <!-- ========================================================= -->
+    <section id="theory-section" class="bg-white rounded-3xl shadow-xl border-4 border-sky-200 p-5 sm:p-8">
+      <div class="border-b-2 border-sky-100 pb-4 mb-6">
+        <span class="bg-sky-100 text-sky-800 text-xs font-black px-3 py-1 rounded-full">STEP 2 · 科學知識補給站</span>
+        <h2 class="text-xl sm:text-3xl font-black text-sky-950 mt-1">📖 原理小教室：為什麼會變色？</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 卡片 1：什麼是花青素？ -->
+        <div class="bg-purple-50/80 rounded-3xl p-5 border-2 border-purple-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white text-2xl flex items-center justify-center shadow mb-3">
+              🥬
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-purple-950 mb-2">什麼是「花青素」？</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              紫高麗菜、藍莓、葡萄與牽牛花之所以擁有紫紅色外衣，都是因為裡面含有天然色素<strong>「花青素（Anthocyanin）」</strong>。花青素的分子結構對環境中的酸鹼度非常敏感，只要酸鹼值改變，它反射出來的顏色就會跟著變身！
+            </p>
+          </div>
+          <div class="mt-4 bg-white rounded-xl p-3 text-xs font-bold text-purple-800 border border-purple-200">
+            🌟 小秘密：蝶豆花茶加檸檬會變紫色，也是花青素的功勞喔！
+          </div>
+        </div>
+
+        <!-- 卡片 2：酸鹼顏色密碼表 -->
+        <div class="bg-sky-50/80 rounded-3xl p-5 border-2 border-sky-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white text-2xl flex items-center justify-center shadow mb-3">
+              🎨
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-sky-950 mb-2">酸鹼顏色密碼表</h3>
+            <p class="text-sm text-slate-700 mb-3">
+              記住這個簡單的顏色口訣，就能一眼看出溶液的酸鹼性：
+            </p>
+            <div class="space-y-2 text-xs sm:text-sm font-black">
+              <div class="flex items-center justify-between bg-rose-100 text-rose-900 px-3.5 py-2 rounded-xl border border-rose-300">
+                <span>🔴 粉紅 / 橘紅色</span>
+                <span>＝ 酸性 (pH &lt; 7)</span>
+              </div>
+              <div class="flex items-center justify-between bg-purple-100 text-purple-900 px-3.5 py-2 rounded-xl border border-purple-300">
+                <span>🟣 紫羅蘭色</span>
+                <span>＝ 中性 (pH = 7)</span>
+              </div>
+              <div class="flex items-center justify-between bg-emerald-100 text-emerald-900 px-3.5 py-2 rounded-xl border border-emerald-300">
+                <span>🟢 藍綠 / 黃綠色</span>
+                <span>＝ 鹼性 (pH &gt; 7)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 3：在家動手做安全小提醒 -->
+        <div class="bg-amber-50/80 rounded-3xl p-5 border-2 border-amber-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white text-2xl flex items-center justify-center shadow mb-3">
+              🛡️
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-amber-950 mb-2">在家動手做安全提醒</h3>
+            <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-amber-600 font-black">1.</span>
+                <span><strong>大人陪同加熱：</strong>切紫高麗菜或用熱水浸泡萃取紫色汁液時，要請爸爸媽媽幫忙。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-600 font-black">2.</span>
+                <span><strong>不可以喝下去：</strong>做完實驗的變色水即使原本是檸檬汁，也絕對不能飲用。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-600 font-black">3.</span>
+                <span><strong>遠離強效清潔劑：</strong>強鹼清潔劑具有刺激性，在家測試建議使用小蘇打水或肥皂水即可。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. 小小科學家闖關測驗（3題互動選擇題 + 音效 + 徽章） -->
+    <!-- ========================================================= -->
+    <section id="quiz-section" class="bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-100 pb-4 mb-6">
+        <div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full">STEP 3 · 酸鹼魔法師檢定</span>
+          <h2 class="text-xl sm:text-3xl font-black text-amber-950 mt-1">🏆 小小科學家闖關測驗</h2>
+        </div>
+
+        <!-- 星星計分板 -->
+        <div class="bg-amber-50 border-2 border-amber-300 px-4 py-2 rounded-2xl flex items-center gap-2">
+          <span class="text-xs sm:text-sm font-black text-amber-900">獲得星星：</span>
+          <div id="star-display" class="text-xl tracking-widest">☆☆☆</div>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <!-- 題目 1 -->
+        <div class="bg-rose-50/60 rounded-2xl p-5 border-2 border-rose-200">
+          <h3 class="font-black text-base sm:text-lg text-slate-800 mb-3">
+            第 1 題：把酸酸的「檸檬汁（pH 2）」滴進紫高麗菜汁裡，燒杯會變成什麼顏色？
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="checkQuiz(1, true, this)" class="quiz-btn-1 p-3.5 bg-white hover:bg-rose-100 border-2 border-rose-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              A. 粉紅色／桃紅色
+            </button>
+            <button onclick="checkQuiz(1, false, this)" class="quiz-btn-1 p-3.5 bg-white hover:bg-rose-100 border-2 border-rose-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              B. 藍綠色
+            </button>
+            <button onclick="checkQuiz(1, false, this)" class="quiz-btn-1 p-3.5 bg-white hover:bg-rose-100 border-2 border-rose-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              C. 保持原本的紫色
+            </button>
+          </div>
+          <p id="quiz-fb-1" class="hidden mt-3 text-sm font-bold"></p>
+        </div>
+
+        <!-- 題目 2 -->
+        <div class="bg-purple-50/60 rounded-2xl p-5 border-2 border-purple-200">
+          <h3 class="font-black text-base sm:text-lg text-slate-800 mb-3">
+            第 2 題：紫高麗菜汁之所以能偵測酸鹼性，是因為裡面含有哪一種天然色素？
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="checkQuiz(2, false, this)" class="quiz-btn-2 p-3.5 bg-white hover:bg-purple-100 border-2 border-purple-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              A. 葉綠素
+            </button>
+            <button onclick="checkQuiz(2, true, this)" class="quiz-btn-2 p-3.5 bg-white hover:bg-purple-100 border-2 border-purple-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              B. 花青素
+            </button>
+            <button onclick="checkQuiz(2, false, this)" class="quiz-btn-2 p-3.5 bg-white hover:bg-purple-100 border-2 border-purple-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              C. 胡蘿蔔素
+            </button>
+          </div>
+          <p id="quiz-fb-2" class="hidden mt-3 text-sm font-bold"></p>
+        </div>
+
+        <!-- 題目 3 -->
+        <div class="bg-emerald-50/60 rounded-2xl p-5 border-2 border-emerald-200">
+          <h3 class="font-black text-base sm:text-lg text-slate-800 mb-3">
+            第 3 題：小華把一種透明液體滴入紫高麗菜汁後，液體變成了「藍綠色」，這代表該液體是什麼性質？
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="checkQuiz(3, false, this)" class="quiz-btn-3 p-3.5 bg-white hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              A. 強酸性
+            </button>
+            <button onclick="checkQuiz(3, false, this)" class="quiz-btn-3 p-3.5 bg-white hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              B. 中性
+            </button>
+            <button onclick="checkQuiz(3, true, this)" class="quiz-btn-3 p-3.5 bg-white hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl font-bold text-slate-700 text-left transition cursor-pointer">
+              C. 鹼性（如小蘇打水或肥皂水）
+            </button>
+          </div>
+          <p id="quiz-fb-3" class="hidden mt-3 text-sm font-bold"></p>
+        </div>
+      </div>
+
+      <!-- 全部答對解鎖：酸鹼魔法師榮譽徽章 -->
+      <div id="magician-badge-panel" class="hidden mt-8 bg-gradient-to-r from-purple-100 via-amber-100 to-pink-100 border-4 border-amber-400 rounded-3xl p-6 sm:p-8 text-center shadow-xl badge-pop">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 border-4 border-white shadow-lg flex items-center justify-center mb-4">
+          <span class="text-5xl sm:text-6xl">🧙‍♂️</span>
+        </div>
+        <span class="inline-block bg-purple-700 text-white text-xs font-black px-3 py-1 rounded-full mb-2">
+          ★★★ 滿分通關認證 ★★★
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black text-purple-950">
+          恭喜獲得「酸鹼魔法師榮譽徽章」！
+        </h3>
+        <p class="text-slate-700 font-medium text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
+          太棒了！你已經成功學會利用紫高麗菜汁中的<strong>花青素</strong>分辨酸、中、鹼性溶液。快把這份變色魔法分享給同學和家人吧！
+        </p>
+        <button onclick="resetQuiz()" class="mt-5 bg-white hover:bg-amber-50 text-amber-900 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-2xl border-2 border-amber-300 shadow-sm cursor-pointer">
+          🔄 重新挑戰測驗
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-slate-500 text-xs sm:text-sm pb-8 px-4">
+    <p class="font-bold text-slate-600">《魔法酸鹼變色水：紫高麗菜汁指示劑實驗室》· 國小自然科學互動學習網站</p>
+    <p class="mt-1">建議使用電腦或平板橫向瀏覽，體驗最佳互動實驗效果 ✨</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 互動與合成音效腳本 -->
+  <!-- ========================================================= -->
+  <script>
+    /* ------------------------------------------
+       1. Web Audio API 合成清脆音效（無外部音檔）
+    ------------------------------------------ */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 播放水滴聲
+    function playDropSound() {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.14);
+
+        gain.gain.setValueAtTime(0.01, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    // 播放清脆答對 / 錯誤 / 勝利音效
+    function playBeep(freq, duration = 0.25, type = 'triangle', delay = 0) {
+      try {
+        const ctx = getAudioCtx();
+        const startTime = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.32, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+      } catch (e) {}
+    }
+
+    /* ------------------------------------------
+       2. 6 種生活液體資料庫與變色邏輯
+    ------------------------------------------ */
+    const liquidDatabase = {
+      lemon: {
+        name: '檸檬汁＋紫高麗菜汁',
+        ph: 'pH 2.0',
+        pointerLeft: '11%',
+        color: '#F43F5E',       // 亮粉紅色
+        badgeColor: '#E11D48',
+        category: '強酸性',
+        catBg: 'bg-rose-100 text-rose-800',
+        height: '78%',
+        emoji: '🍋',
+        title: '哇！變成亮麗的「粉紅色」了！',
+        desc: '檸檬汁含有大量的<strong>檸檬酸（pH 2.0）</strong>，屬於強酸性物質。紫高麗菜汁裡的花青素遇到強酸後，分子結構改變，就會立刻變成漂亮的桃粉紅色喔！',
+        tip: '生活小知識：檸檬、橘子和柚子吃起來酸酸的，都是因為含有天然果酸！'
+      },
+      vinegar: {
+        name: '白醋＋紫高麗菜汁',
+        ph: 'pH 3.0',
+        pointerLeft: '19%',
+        color: '#FB7185',       // 橘粉紅色
+        badgeColor: '#F97316',
+        category: '酸性',
+        catBg: 'bg-orange-100 text-orange-800',
+        height: '78%',
+        emoji: '🍶',
+        title: '變成溫暖的「橘粉紅色」了！',
+        desc: '廚房裡常見的白醋含有<strong>醋酸（pH 3.0）</strong>，同樣屬於酸性物質，所以花青素會變成帶一點橘調的粉紅色！',
+        tip: '生活小知識：熱水瓶用久了會結白色水垢（鹼性），用白醋泡一泡就能輕鬆清乾淨喔！'
+      },
+      water: {
+        name: '純水＋紫高麗菜汁',
+        ph: 'pH 7.0',
+        pointerLeft: '50%',
+        color: '#7E22CE',       // 紫羅蘭色
+        badgeColor: '#7E22CE',
+        category: '中性',
+        catBg: 'bg-purple-100 text-purple-800',
+        height: '74%',
+        emoji: '💧',
+        title: '維持天然的「紫羅蘭色」！',
+        desc: '純水既不酸也不鹼，屬於<strong>中性（pH 7.0）</strong>。花青素在中性環境中最穩定，因此維持原本紫高麗菜的紫羅蘭色。',
+        tip: '生活小知識：我們每天喝的開水大多在 pH 6.5～8.0 之間，是最適合人體的飲用水！'
+      },
+      bakingSoda: {
+        name: '小蘇打水＋紫高麗菜汁',
+        ph: 'pH 9.0',
+        pointerLeft: '66%',
+        color: '#0D9488',       // 藍綠色
+        badgeColor: '#0F766E',
+        category: '弱鹼性',
+        catBg: 'bg-teal-100 text-teal-800',
+        height: '78%',
+        emoji: '🧁',
+        title: '好神祕！變成「藍綠色」了！',
+        desc: '小蘇打水（碳酸氫鈉水溶液，<strong>pH 9.0</strong>）是溫和的<strong>弱鹼性</strong>物質。花青素遇到弱鹼時，會從紫色魔法般地轉變成寶石般的藍綠色！',
+        tip: '生活小知識：做蛋糕加一點小蘇打粉會讓蛋糕蓬鬆，拿來刷杯子去污也很厲害！'
+      },
+      soap: {
+        name: '肥皂水＋紫高麗菜汁',
+        ph: 'pH 10.0',
+        pointerLeft: '75%',
+        color: '#10B981',       // 翠綠色
+        badgeColor: '#059669',
+        category: '鹼性',
+        catBg: 'bg-emerald-100 text-emerald-800',
+        height: '78%',
+        emoji: '🧼',
+        title: '變成清新的「翠綠色」了！',
+        desc: '肥皂水摸起來滑滑的，屬於<strong>鹼性（pH 10.0）</strong>。因為鹼性比小蘇打水更強一些，花青素會進一步變成亮麗的翠綠色！',
+        tip: '生活小知識：鹼性物質能分解手上的油脂和髒污，這就是肥皂能把雙手洗乾淨的原因！'
+      },
+      cleaner: {
+        name: '清潔劑＋紫高麗菜汁',
+        ph: 'pH 12.0',
+        pointerLeft: '88%',
+        color: '#84CC16',       // 黃綠色
+        badgeColor: '#65A30D',
+        category: '強鹼性',
+        catBg: 'bg-lime-100 text-lime-900',
+        height: '80%',
+        emoji: '🧴',
+        title: '哇！變成亮眼的「黃綠色」了！',
+        desc: '強力廚房清潔劑屬於<strong>強鹼性（pH 12.0）</strong>，當花青素遇到強鹼時，顏色會一路往黃綠色變化喔！',
+        tip: '安全提醒：強鹼清潔劑去油力很強，但對皮膚較刺激，使用時要戴手套並請大人協助！'
+      }
+    };
+
+    const testedSet = new Set();
+
+    function addLiquid(key) {
+      const data = liquidDatabase[key];
+      if (!data) return;
+
+      // 1. 觸發水滴掉落動畫
+      const dropEl = document.getElementById('falling-drop');
+      dropEl.style.backgroundColor = data.color;
+      dropEl.classList.remove('hidden', 'animate-drop');
+      void dropEl.offsetWidth;
+      dropEl.classList.add('animate-drop');
+      setTimeout(() => dropEl.classList.add('hidden'), 560);
+
+      // 2. 延遲 260ms 模擬液滴滴入液面後的變色、晃動與氣泡
+      setTimeout(() => {
+        const liquidEl = document.getElementById('beaker-liquid');
+        liquidEl.style.backgroundColor = data.color;
+        liquidEl.style.height = data.height;
+        liquidEl.classList.remove('slosh-active');
+        void liquidEl.offsetWidth;
+        liquidEl.classList.add('slosh-active');
+
+        // 同步更新 pH 試紙與儀表板
+        document.getElementById('ph-paper-tip').style.backgroundColor = data.color;
+        document.getElementById('current-solution-name').textContent = data.name;
+
+        const phBadge = document.getElementById('ph-value-badge');
+        phBadge.textContent = data.ph;
+        phBadge.style.backgroundColor = data.badgeColor;
+
+        document.getElementById('ph-pointer').style.left = data.pointerLeft;
+
+        const catTag = document.getElementById('ph-category-tag');
+        catTag.textContent = data.category;
+        catTag.className = `mt-2 text-xs font-black px-2.5 py-0.5 rounded-full ${data.catBg}`;
+
+        // 更新解說卡
+        document.getElementById('exp-emoji').textContent = data.emoji;
+        document.getElementById('exp-title').textContent = data.title;
+        document.getElementById('exp-desc').innerHTML = data.desc;
+        document.getElementById('exp-tip').innerHTML = `<span>✨</span><span>${data.tip}</span>`;
+
+        // 生成氣泡
+        spawnBeakerBubbles();
+        playDropSound();
+      }, 240);
+
+      // 3. 標記已測試按鈕與更新進度
+      testedSet.add(key);
+      document.getElementById('tested-counter').textContent = `${testedSet.size} / 6 種`;
+      const btn = document.getElementById(`btn-${key}`);
+      if (btn && !btn.dataset.tested) {
+        btn.dataset.tested = 'true';
+        const badge = document.createElement('span');
+        badge.className = 'inline-block mt-1 text-[10px] font-black text-slate-500 bg-white/90 px-1.5 py-0.5 rounded';
+        badge.textContent = '✓ 已測試';
+        btn.appendChild(badge);
+      }
+    }
+
+    function spawnBeakerBubbles() {
+      const layer = document.getElementById('bubbles-layer');
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = Math.random() * 9 + 5;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 78 + 11}%`;
+        b.style.animationDelay = `${Math.random() * 0.25}s`;
+        layer.appendChild(b);
+        setTimeout(() => b.remove(), 1700);
+      }
+    }
+
+    // 清空重來：恢復紫高麗菜原汁
+    function resetBeaker() {
+      const liquidEl = document.getElementById('beaker-liquid');
+      liquidEl.style.backgroundColor = '#7E22CE';
+      liquidEl.style.height = '68%';
+      liquidEl.classList.remove('slosh-active');
+      void liquidEl.offsetWidth;
+      liquidEl.classList.add('slosh-active');
+
+      document.getElementById('ph-paper-tip').style.backgroundColor = '#7E22CE';
+      document.getElementById('current-solution-name').textContent = '紫高麗菜原汁（中性）';
+
+      const phBadge = document.getElementById('ph-value-badge');
+      phBadge.textContent = 'pH 7.0';
+      phBadge.style.backgroundColor = '#7E22CE';
+
+      document.getElementById('ph-pointer').style.left = '50%';
+
+      const catTag = document.getElementById('ph-category-tag');
+      catTag.textContent = '中性';
+      catTag.className = 'mt-2 text-xs font-black px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800';
+
+      document.getElementById('exp-emoji').textContent = '🔮';
+      document.getElementById('exp-title').textContent = '實驗室已清空！恢復紫高麗菜原汁';
+      document.getElementById('exp-desc').innerHTML = '燒杯已經清洗乾淨，重新裝滿新鮮的<strong>紫高麗菜汁（pH 7.0 中性）</strong>囉！請繼續選擇其他液體進行測試吧。';
+      document.getElementById('exp-tip').innerHTML = '<span>✨</span><span>小挑戰：試著把 6 種生活液體全部都測試一遍吧！</span>';
+
+      spawnBeakerBubbles();
+      playBeep(440, 0.2, 'sine');
+    }
+
+    /* ------------------------------------------
+       3. 小小科學家闖關測驗邏輯
+    ------------------------------------------ */
+    const quizState = { 1: false, 2: false, 3: false };
+    const quizNotes = {
+      1: '✅ 答對了！檸檬汁是強酸性（pH 2），會讓紫高麗菜汁變成漂亮的粉紅色！',
+      2: '✅ 太聰明了！紫高麗菜裡的天然色素「花青素」就是最棒的酸鹼指示劑！',
+      3: '✅ 完全正確！當紫高麗菜汁變成藍綠色時，代表遇到了小蘇打水或肥皂水這類的鹼性物質！'
+    };
+
+    function checkQuiz(qIdx, isCorrect, btnEl) {
+      const fbEl = document.getElementById(`quiz-fb-${qIdx}`);
+      fbEl.classList.remove('hidden');
+
+      if (isCorrect) {
+        quizState[qIdx] = true;
+        document.querySelectorAll(`.quiz-btn-${qIdx}`).forEach(b => {
+          b.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-900', 'bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+        });
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+        fbEl.className = 'mt-3 text-sm font-black text-emerald-700';
+        fbEl.textContent = quizNotes[qIdx];
+
+        // 清脆答對雙音
+        playBeep(523.25, 0.15, 'triangle', 0);
+        playBeep(783.99, 0.28, 'triangle', 0.12);
+      } else {
+        btnEl.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+        fbEl.className = 'mt-3 text-sm font-black text-rose-600';
+        fbEl.textContent = '❌ 再想一想喔！可以滑上去再滴一次實驗看看，然後重新點選答案！';
+
+        // 低音提示
+        playBeep(220, 0.25, 'sawtooth', 0);
+      }
+
+      // 更新星星數量
+      const starsCount = Object.values(quizState).filter(Boolean).length;
+      document.getElementById('star-display').textContent = '★'.repeat(starsCount) + '☆'.repeat(3 - starsCount);
+
+      // 3 題全對解鎖「酸鹼魔法師榮譽徽章」
+      if (starsCount === 3) {
+        const badgePanel = document.getElementById('magician-badge-panel');
+        if (badgePanel.classList.contains('hidden')) {
+          badgePanel.classList.remove('hidden');
+          // 播放勝利慶祝旋律
+          playBeep(523.25, 0.18, 'triangle', 0.1);
+          playBeep(659.25, 0.18, 'triangle', 0.25);
+          playBeep(783.99, 0.18, 'triangle', 0.4);
+          playBeep(1046.5, 0.45, 'triangle', 0.55);
+        }
+
+        // 更新頂部導覽徽章狀態
+        const topPill = document.getElementById('top-badge-pill');
+        topPill.className = 'bg-amber-100 border-2 border-amber-400 px-3.5 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-black text-amber-900 shadow-sm';
+        document.getElementById('top-badge-icon').textContent = '🧙‍♂️';
+        document.getElementById('top-badge-label').textContent = '已獲得酸鹼魔法師徽章！';
+      }
+    }
+
+    function resetQuiz() {
+      quizState[1] = false;
+      quizState[2] = false;
+      quizState[3] = false;
+      document.getElementById('star-display').textContent = '☆☆☆';
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`quiz-fb-${i}`).classList.add('hidden');
+        document.querySelectorAll(`.quiz-btn-${i}`).forEach(b => {
+          b.classList.remove('bg-rose-100', 'border-rose-400', 'text-rose-900', 'bg-emerald-100', 'border-emerald-500', 'text-emerald-950');
+        });
+      });
+      document.getElementById('magician-badge-panel').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
